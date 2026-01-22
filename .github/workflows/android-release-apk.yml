@@ -1,4 +1,4 @@
-name: Android Release (APK)
+name: STB Global
 
 on:
   push:
@@ -53,6 +53,18 @@ jobs:
 
       - name: Make gradlew executable
         run: chmod +x ./gradlew
+
+      - name: Run unit tests
+        run: ./gradlew test --no-daemon --stacktrace
+
+      - name: Run instrumentation tests on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          emulator-options: -no-window
+          script: ./gradlew connectedAndroidTest --no-daemon --stacktrace
 
       - name: Build APK (release)
         run: ./gradlew assembleRelease --no-daemon --stacktrace
